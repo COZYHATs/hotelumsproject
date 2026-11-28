@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HostelHub Student Workspace" />
+  <title>HostelHub · Student Workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="student">
+  <header id="appHeader"></header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">STUDENT WORKSPACE</div>
+        <h1>Student Interface</h1>
+        <p>Manage your roommate preferences, review ranked compatible vacant rooms by floor, and submit a room-change request.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Roommate preference questionnaire</h2>
+            <p>Preferences are weighted against vacant rooms to calculate compatibility scores.</p>
+          </div>
+        </div>
+        <form id="preferencesForm" class="form-stack">
+          <div class="field">
+            <label for="homeState">Home state / UT</label>
+            <select id="homeState" name="homeState"></select>
+          </div>
+          <div class="field">
+            <label>Lifestyle preference</label>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="lifestyle" value="Vegetarian" /> Vegetarian</label>
+              <label class="choice"><input type="checkbox" name="lifestyle" value="Non-vegetarian" /> Non-vegetarian</label>
+              <label class="choice"><input type="checkbox" name="lifestyle" value="No preference" /> No preference</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="sleep">Sleep cycle</label>
+              <select id="sleep" name="sleep">
+                <option>Early (before 11 PM)</option>
+                <option selected>Regular (11 PM–1 AM)</option>
+                <option>Late (after 1 AM)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="study">Study style</label>
+              <select id="study" name="study">
+                <option>Quiet environment</option>
+                <option selected>Balanced / flexible</option>
+                <option>Group study</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="cleanliness">Cleanliness</label>
+              <select id="cleanliness" name="cleanliness">
+                <option>Relaxed</option>
+                <option selected>Regular routine</option>
+                <option>Very tidy</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="roomType">Preferred room type</label>
+              <select id="roomType" name="roomType">
+                <option>Single sharing</option>
+                <option selected>Double sharing</option>
+                <option>Triple sharing</option>
+                <option>Four sharing</option>
+                <option>Five sharing</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="partnerState">Preferred roommate state</label>
+            <select id="partnerState" name="partnerState"></select>
+          </div>
+          <button class="btn primary full" type="submit">Save preferences</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Allocation estimate &amp; compatible rooms</h2>
+            <p>Ranked by weighted compatibility score and floor proximity.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="stat">
+            <label>Estimated allocation probability</label>
+            <strong id="allocationProbability">—</strong>
+            <div class="bar"><span id="allocationBar" style="width:0"></span></div>
+          </div>
+          <div class="stat">
+            <label>Vacancy proportion</label>
+            <strong id="vacancyProbability">—</strong>
+            <div class="bar"><span id="vacancyBar" style="width:0"></span></div>
+          </div>
+        </div>
+        <p class="hint" id="allocationNote" style="margin:10px 0">Calculating inventory...</p>
+
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr>
+                <th>Block &amp; Room</th>
+                <th>Floor</th>
+                <th>Type</th>
+                <th>Compatibility</th>
+              </tr>
+            </thead>
+            <tbody id="matchedRoomsTable"></tbody>
+          </table>
+        </div>
+
+        <div class="list-item" style="margin-top:12px">
+          <div>
+            <strong>Latest request status</strong>
+            <small id="studentRequestMeta">No active request submitted yet</small>
+          </div>
+          <span class="badge review" id="studentRequestStatus">Not submitted</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Submit room-change request</h2>
+          <p>Requires your 8-digit institutional Registration ID (distinct from your login UUID).</p>
+        </div>
+      </div>
+      <form id="requestForm" class="form-stack">
+        <div class="row">
+          <div class="field">
+            <label for="reqName">Full name *</label>
+            <input id="reqName" name="name" required placeholder="Enter full name" />
+          </div>
+          <div class="field">
+            <label for="reqReg">8-Digit Registration ID *</label>
+            <input id="reqReg" name="reg" inputmode="numeric" pattern="\d{8}" maxlength="8" required placeholder="e.g. 20240001" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="reqHostel">Target hostel block</label>
+            <select id="reqHostel" name="hostel">
+              <option>Block A</option>
+              <option>Block B</option>
+              <option>Block C</option>
+              <option>Block D</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reqCurrentRoom">Current room *</label>
+            <input id="reqCurrentRoom" name="currentRoom" required placeholder="e.g. A-214" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="reqPreferredRoom">Preferred vacant room (optional)</label>
+          <select id="reqPreferredRoom" name="preferredRoomId">
+            <option value="">Auto-assign highest compatibility room</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reqReason">Reason for room change</label>
+          <textarea id="reqReason" name="reason" placeholder="Explain your request"></textarea>
+        </div>
+        <button class="btn success" type="submit">Submit room-change request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>HostelHub UMS · Pure HTML5, CSS3 &amp; Vanilla JavaScript</footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

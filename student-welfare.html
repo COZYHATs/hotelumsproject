@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HostelHub Dean of Student Welfare" />
+  <title>HostelHub · Dean of Student Welfare</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dsw">
+  <header id="appHeader"></header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">READ-ONLY ANALYTICS</div>
+        <h1>Dean of Student Welfare</h1>
+        <p>Monitor live occupancy, block-and-floor vacancies, published allocations, and override audit records.</p>
+      </div>
+    </div>
+
+    <div class="notice info" style="margin-bottom:18px">
+      <span>ⓘ</span>
+      <p><strong>Strictly read-only access.</strong> This role provides institutional oversight without mutation controls.</p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="stat">
+        <label>Total room inventory</label>
+        <strong id="totalRooms">—</strong>
+        <small>Vacant + Allocated rooms</small>
+      </div>
+      <div class="stat">
+        <label>Allocated rooms</label>
+        <strong id="occupiedRooms">—</strong>
+        <small id="occupancyRate">—</small>
+        <div class="bar"><span id="occupancyBar" style="width:0"></span></div>
+      </div>
+      <div class="stat">
+        <label>Vacant rooms</label>
+        <strong id="vacantRooms">—</strong>
+        <small>Available across blocks</small>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="stat">
+        <label>Approved / published requests</label>
+        <strong id="allocationCount">—</strong>
+        <small>Own-hostel &amp; cross-hostel</small>
+      </div>
+      <div class="stat">
+        <label>Recorded overrides</label>
+        <strong id="overrideCount">—</strong>
+        <small>With mandatory audit reasons</small>
+      </div>
+      <div class="stat">
+        <label>Access mode</label>
+        <strong>Read only</strong>
+        <small>Zero write permissions</small>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Block &amp; floor vacancy breakdown</h2>
+          <p>Live distribution of remaining vacant rooms across blocks and floors.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hostel Block</th>
+              <th>Active Floors</th>
+              <th>Vacant Rooms</th>
+            </tr>
+          </thead>
+          <tbody id="blockBreakdownTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Override audit log</h2>
+          <p>Read-only record of administrative overrides and recorded reasons.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Request ID</th>
+              <th>Decision</th>
+              <th>Reason Recorded</th>
+            </tr>
+          </thead>
+          <tbody id="overrideTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>HostelHub UMS · Pure HTML5, CSS3 &amp; Vanilla JavaScript</footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

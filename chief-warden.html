@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HostelHub Chief Warden Oversight" />
+  <title>HostelHub · Chief Warden</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="chief">
+  <header id="appHeader"></header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">CROSS-HOSTEL OVERSIGHT</div>
+        <h1>Chief Warden</h1>
+        <p>Review cross-hostel transfer proposals, approve selected moves, and publish approved allocations across the university.</p>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="stat">
+        <label>Cross-hostel proposals pending</label>
+        <strong id="crossPending">0</strong>
+        <small>Awaiting bulk or individual approval</small>
+      </div>
+      <div class="stat">
+        <label>Approved &amp; ready to publish</label>
+        <strong id="crossApproved">0</strong>
+        <small>Will convert target rooms to Allocated</small>
+      </div>
+      <div class="stat">
+        <label>Publication authority</label>
+        <strong>All hostels</strong>
+        <small>University-wide cross-block scope</small>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Cross-hostel review queue</h2>
+          <p>Select pending cross-block proposals to approve before global publication.</p>
+        </div>
+        <div class="actions" style="margin:0">
+          <button class="btn outline" id="selectAll">Select all pending</button>
+          <button class="btn primary" id="approveSelected">Approve selected</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Select</th>
+              <th>Proposal / Student</th>
+              <th>Current Location</th>
+              <th>Proposed Destination</th>
+              <th>Compatibility</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="crossTable"></tbody>
+        </table>
+      </div>
+
+      <div class="actions" style="margin-top:14px">
+        <button class="btn success" id="publishAll">Publish all approved cross-hostel moves</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Published allocated rooms</h2>
+          <p>Block-free allocated room records across the university.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Room ID</th>
+              <th>Room Number</th>
+              <th>Floor</th>
+              <th>Type</th>
+              <th>Occupants</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="chiefAllocatedTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>HostelHub UMS · Pure HTML5, CSS3 &amp; Vanilla JavaScript</footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

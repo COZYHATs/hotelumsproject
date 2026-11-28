@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HostelHub Warden Workspace" />
+  <title>HostelHub · Warden</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="warden">
+  <header id="appHeader"></header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">OWN-HOSTEL REVIEW</div>
+        <h1>Warden</h1>
+        <p>Review requests for your assigned hostel block, record reasoned overrides, manage the waiting list, and publish approved rooms.</p>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="stat">
+        <label>Pending in assigned block</label>
+        <strong id="pendingCount">0</strong>
+        <small id="wardenScopeHint">Scoped block</small>
+      </div>
+      <div class="stat">
+        <label>Waiting-list requests</label>
+        <strong id="waitingCount">0</strong>
+        <small>Awaiting room vacancies</small>
+      </div>
+      <div class="stat">
+        <label>Vacant rooms available</label>
+        <strong id="vacantCount">0</strong>
+        <small>Across active blocks</small>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Draft review queue</h2>
+          <p>Approve, waitlist, or override requests. Publishing converts matched rooms to Allocated (block cleared) and removes them from vacant inventory.</p>
+        </div>
+        <div class="inline">
+          <input id="search" aria-label="Search requests" placeholder="Search name / Reg ID" style="padding:9px 11px;border:1px solid #dfe5ed;border-radius:7px;max-width:190px" />
+          <select id="statusFilter" aria-label="Filter status" style="padding:9px 11px;border:1px solid #dfe5ed;border-radius:7px">
+            <option value="all">All statuses</option>
+            <option>Pending</option>
+            <option>Approved</option>
+            <option>Rejected</option>
+            <option>Waiting list</option>
+            <option>Published</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student / Request</th>
+              <th>Reg. ID (8-Digit)</th>
+              <th>Block &amp; Current Room</th>
+              <th>Matched Room</th>
+              <th>Status</th>
+              <th>Review Action</th>
+            </tr>
+          </thead>
+          <tbody id="wardenTable"></tbody>
+        </table>
+      </div>
+
+      <div class="actions" style="margin-top:14px">
+        <button class="btn success" id="publishOwn">Publish own hostel allocations</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Published allocated rooms (block cleared)</h2>
+          <p>Once published, rooms transition to Allocated status with no block attached.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Room ID</th>
+              <th>Room Number</th>
+              <th>Floor</th>
+              <th>Type</th>
+              <th>Occupants</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="wardenAllocatedTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>HostelHub UMS · Pure HTML5, CSS3 &amp; Vanilla JavaScript</footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

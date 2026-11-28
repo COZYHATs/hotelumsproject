@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HostelHub System Administration" />
+  <title>HostelHub · System Administration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="system">
+  <header id="appHeader"></header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">SYSTEM CONFIGURATION</div>
+        <h1>System Administration</h1>
+        <p>Configure compatibility weights (must total 100%) and manage user profiles with distinct 8-digit UUIDs and 8-digit Registration IDs.</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Compatibility matching weights</h2>
+          <p>Weights must total 100% to compute normalized room compatibility scores.</p>
+        </div>
+      </div>
+      <form id="weightsForm" class="form-stack">
+        <div class="field">
+          <label for="state">State preference weight · <span id="stateValue">35%</span></label>
+          <input type="range" id="state" name="state" min="0" max="100" value="35" />
+        </div>
+        <div class="field">
+          <label for="lifestyle">Lifestyle compatibility weight · <span id="lifestyleValue">25%</span></label>
+          <input type="range" id="lifestyle" name="lifestyle" min="0" max="100" value="25" />
+        </div>
+        <div class="field">
+          <label for="sleep">Sleep schedule compatibility weight · <span id="sleepValue">20%</span></label>
+          <input type="range" id="sleep" name="sleep" min="0" max="100" value="20" />
+        </div>
+        <div class="field">
+          <label for="room">Room type compatibility weight · <span id="roomValue">20%</span></label>
+          <input type="range" id="room" name="room" min="0" max="100" value="20" />
+        </div>
+        <button class="btn primary" type="submit">Save compatibility weights</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>User profile &amp; 8-digit identifier management</h2>
+          <p>Auth UUIDs and Registration IDs are both 8-digit numbers and strictly prevented from colliding.</p>
+        </div>
+        <div class="inline">
+          <input id="userSearch" placeholder="Search name, UUID, Reg ID, role" aria-label="Search users" style="padding:9px 11px;border:1px solid #dfe5ed;border-radius:7px" />
+          <button class="btn primary" id="addUser" type="button">+ Create user profile</button>
+        </div>
+      </div>
+      <div class="hint" id="userCount" style="margin-bottom:10px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>8-Digit UUID (Login)</th>
+              <th>8-Digit Reg. ID</th>
+              <th>Assigned Role</th>
+              <th>Scope</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="userTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>HostelHub UMS · Pure HTML5, CSS3 &amp; Vanilla JavaScript</footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HostelHub Hostel Administration" />
+  <title>HostelHub · Hostel Administration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="hostelAdmin">
+  <header id="appHeader"></header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">INVENTORY AND POLICY CONFIGURATION</div>
+        <h1>Hostel Administration</h1>
+        <p>Manage vacant rooms across blocks and floors, monitor allocated rooms, and configure cycle quotas (must sum to 100%).</p>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="stat">
+        <label>Total rooms</label>
+        <strong id="adminTotalRooms">0</strong>
+        <small>Vacant + Allocated</small>
+      </div>
+      <div class="stat">
+        <label>Vacant rooms</label>
+        <strong id="adminVacantRooms">0</strong>
+        <small>Available for assignment</small>
+      </div>
+      <div class="stat">
+        <label>Allocated rooms</label>
+        <strong id="adminAllocatedRooms">0</strong>
+        <small>Published (block cleared)</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Add vacant room to block &amp; floor</h2>
+            <p>New rooms enter vacant inventory for student matching and warden allocation.</p>
+          </div>
+        </div>
+        <form id="addRoomForm" class="form-stack">
+          <div class="row">
+            <div class="field">
+              <label for="roomBlock">Hostel Block *</label>
+              <select id="roomBlock" name="block">
+                <option>Block A</option>
+                <option>Block B</option>
+                <option>Block C</option>
+                <option>Block D</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="roomFloor">Floor Number *</label>
+              <input id="roomFloor" name="floor" type="number" min="1" max="15" value="1" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="roomNumber">Room Number *</label>
+              <input id="roomNumber" name="roomNumber" required placeholder="e.g. 108" />
+            </div>
+            <div class="field">
+              <label for="newRoomType">Room Sharing Type *</label>
+              <select id="newRoomType" name="roomType">
+                <option>Single sharing</option>
+                <option selected>Double sharing</option>
+                <option>Triple sharing</option>
+                <option>Four sharing</option>
+                <option>Five sharing</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn primary full" type="submit">Add vacant room</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Allocation cycle &amp; policy quotas</h2>
+            <p>Quota shares must total exactly 100%.</p>
+          </div>
+        </div>
+        <form id="inventoryForm" class="form-stack">
+          <div class="row">
+            <div class="field">
+              <label for="hostel">Default policy hostel</label>
+              <select id="hostel" name="hostel">
+                <option>Block A</option>
+                <option>Block B</option>
+                <option>Block C</option>
+                <option>Block D</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cycle">Allocation cycle</label>
+              <input id="cycle" name="cycle" value="2026–27" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="start">Cycle start date</label>
+              <input id="start" name="start" type="date" required />
+            </div>
+            <div class="field">
+              <label for="end">Application deadline</label>
+              <input id="end" name="end" type="date" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="policy">Allocation policy mode</label>
+            <select id="policy" name="policy">
+              <option value="balanced">Balanced preferences</option>
+              <option value="need-first">Need-first priority</option>
+              <option value="seniority-first">Seniority-first priority</option>
+              <option value="state-preference">State preference emphasis</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="stateQuota">State preference quota (%)</label>
+              <input id="stateQuota" name="stateQuota" type="number" min="0" max="100" required />
+            </div>
+            <div class="field">
+              <label for="needQuota">Need-based quota (%)</label>
+              <input id="needQuota" name="needQuota" type="number" min="0" max="100" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="seniorityQuota">Seniority quota (%)</label>
+              <input id="seniorityQuota" name="seniorityQuota" type="number" min="0" max="100" required />
+            </div>
+            <div class="field">
+              <label for="otherQuota">Reserved / other quota (%)</label>
+              <input id="otherQuota" name="otherQuota" type="number" min="0" max="100" required />
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Save configuration</button>
+            <button class="btn outline" id="resetInventory" type="button">Reset defaults</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Vacant rooms inventory</h2>
+          <p>Rooms currently available for matching and allocation.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Room ID</th>
+              <th>Block</th>
+              <th>Floor</th>
+              <th>Room Number</th>
+              <th>Type</th>
+              <th>Capacity</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminVacantTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>HostelHub UMS · Pure HTML5, CSS3 &amp; Vanilla JavaScript</footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

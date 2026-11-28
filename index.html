@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="HostelHub — University Hostel Management System sign-in portal" />
+  <title>HostelHub · University Hostel Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+  <header>
+    <div class="brand">
+      <span class="brand-mark">H</span>
+      <span>
+        <strong>HostelHub</strong>
+        <small>University Hostel Management System</small>
+      </span>
+    </div>
+    <span class="cycle">● Allocation cycle · 2026–27</span>
+  </header>
+
+  <main class="login-main">
+    <section class="panel login-card">
+      <div class="eyebrow">UMS PORTAL SIGN-IN</div>
+      <h1>Sign in to HostelHub</h1>
+      <p class="hint">Enter your assigned 8-digit numeric UUID to open your institutional workspace.</p>
+
+      <form id="loginForm" class="form-stack" style="margin-top:16px">
+        <div class="field">
+          <label for="uuidInput">8-Digit User UUID *</label>
+          <input
+            id="uuidInput"
+            name="uuid"
+            type="text"
+            inputmode="numeric"
+            pattern="\d{8}"
+            maxlength="8"
+            required
+            autocomplete="off"
+            placeholder="e.g. 66666607"
+          />
+          <small>UUIDs are strictly 8-digit numeric identifiers separate from your 8-digit Registration ID.</small>
+        </div>
+
+        <div id="loginError" class="notice warning" style="display:none">
+          <span>!</span>
+          <p id="loginErrorText"></p>
+        </div>
+
+        <button class="btn primary full" type="submit">Continue to Workspace</button>
+      </form>
+
+      <div class="notice info" style="margin-top:16px">
+        <span>ⓘ</span>
+        <p>No user directory is exposed on this page. Disabled accounts are blocked automatically.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>HostelHub UMS · Pure HTML5, CSS3 &amp; Vanilla JavaScript</footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
